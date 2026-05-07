@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ajak Main Bareng</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #ff4b5c, #b3001b);
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+    }
+
+    .container{
+      text-align:center;
+      background: rgba(255,255,255,0.12);
+      padding:40px;
+      border-radius:25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      width:90%;
+      max-width:500px;
+      position:relative;
+    }
+
+    h1{
+      font-size:2.2rem;
+      margin-bottom:15px;
+    }
+
+    p{
+      font-size:1.1rem;
+      margin-bottom:30px;
+    }
+
+    .stickers{
+      font-size:60px;
+      margin-bottom:20px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    .buttons{
+      position:relative;
+      height:120px;
+    }
+
+    button{
+      padding:14px 28px;
+      border:none;
+      border-radius:15px;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.2s;
+      position:absolute;
+    }
+
+    #yesBtn{
+      background:white;
+      color:#d1002c;
+      left:25%;
+    }
+
+    #yesBtn:hover{
+      transform:scale(1.08);
+    }
+
+    #noBtn{
+      background:#ffccd5;
+      color:#a0001c;
+      left:55%;
+    }
+
+    #message{
+      margin-top:30px;
+      font-size:1.3rem;
+      font-weight:bold;
+      color:#fff;
+      min-height:40px;
+    }
+
+    .heart{
+      position:absolute;
+      color:#ffdde1;
+      animation: float 5s linear infinite;
+      opacity:0.7;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh);
+        opacity:0;
+      }
+      to{
+        transform:translateY(-120vh);
+        opacity:1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="stickers">🎮❤️🔥</div>
+
+    <h1>Mau Main Bareng Aku?</h1>
+    <p>Ayo seru-seruan dan main bersama hari ini 😆</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Iya ❤️</button>
+      <button id="noBtn">Tidak 😅</button>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    // Saat tombol iya ditekan
+    yesBtn.addEventListener("click", () => {
+      message.innerHTML = "Yeayyy! 🎉 Kita bakal seru-seruan bareng! ❤️🎮";
+    });
+
+    // Tombol tidak kabur terus
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    function moveButton() {
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+      noBtn.style.position = "fixed";
+    }
+
+    // Efek hati melayang
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (20 + Math.random() * 30) + "px";
+      heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+  </html>
